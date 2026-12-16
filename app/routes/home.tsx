@@ -1,6 +1,7 @@
 import { useLenis } from "lenis/react"
 import { MotionConfig } from "motion/react"
 import { useCallback, useEffect, useRef, useState } from "react"
+import type { ShouldRevalidateFunctionArgs } from "react-router"
 
 import { Countdown } from "~/components/wedding/countdown"
 import { Cover, type Stage } from "~/components/wedding/cover"
@@ -28,37 +29,30 @@ import {
   type WeddingRsvp,
   type Wish,
 } from "~/lib/rsvp"
-import { createRsvp, listWishes } from "~/lib/rsvp.server"
-import { coupleName, wedding } from "~/lib/wedding"
+import { createRsvp, listWishes } from "~/lib/rsvp-api"
 
 import type { Route } from "./+types/home"
 
-export function meta() {
-  const title = `Thiệp cưới ${coupleName} · ${wedding.date}`
-  const description = `Trân trọng kính mời bạn đến dự Lễ Vu Quy của ${coupleName}, ${wedding.time} ${wedding.weekday} ${wedding.date} tại ${wedding.venue}, ${wedding.address}.`
-  return [
-    { title },
-    { name: "description", content: description },
-    { name: "theme-color", content: "#5E0B16" },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-  ]
-}
+/** Danh sách tải được gần nhất, để lần tải lại bị lỗi không làm mất lời chúc cũ. */
+let lastWishes: Wish[] | undefined
 
-/** GET: lấy lời chúc. Không chờ, để thiệp hiện ngay kể cả khi mạng chậm.. */
-export function loader() {
-  const wishes = listWishes().catch((error) => {
-    console.error("[wishes]", error)
-    throw error
-  })
+/** Lấy lời chúc từ Supabase. Không chờ, để thiệp hiện ngay kể cả khi mạng chậm.. */
+export function clientLoader() {
+  const wishes = listWishes().then(
+    (list) => (lastWishes = list),
+    (error) => {
+      console.error("[wishes]", error)
+      if (lastWishes) return lastWishes
+      throw error
+    }
+  )
   return { wishes }
 }
 
-/** POST: lưu phiếu xác nhận của khách. */
-export async function action({
+/** Lưu phiếu của khách. Lỗi hay mất mạng thì báo trong form, không hỏng trang. */
+export async function clientAction({
   request,
-}: Route.ActionArgs): Promise<RsvpResult> {
+}: Route.ClientActionArgs): Promise<RsvpResult> {
   const parsed = parseRsvp(await request.formData())
   if ("errors" in parsed) return { ok: false, errors: parsed.errors }
   try {
@@ -69,20 +63,11 @@ export async function action({
   }
 }
 
-/** Khách mất mạng lúc gửi thì báo lỗi trong form thay vì hỏng cả trang. */
-export async function clientAction({
-  serverAction,
-}: Route.ClientActionArgs): Promise<RsvpResult> {
-  try {
-    return await serverAction()
-  } catch {
-    return sendFailed()
-  }
-}
-
-/** Lời chúc mới được chèn thẳng từ kết quả lưu nên không cần tải lại. */
-export function shouldRevalidate() {
-  return false
+/** Gửi phiếu thành công thì gọi lại danh sách lời chúc, gửi lỗi thì thôi. */
+export function shouldRevalidate({
+  actionResult,
+}: ShouldRevalidateFunctionArgs) {
+  return actionResult?.ok === true
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {

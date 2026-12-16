@@ -7,6 +7,8 @@ import {
   isRouteErrorResponse,
 } from "react-router"
 
+import { coupleName, wedding } from "~/lib/wedding"
+
 import type { Route } from "./+types/root"
 import "./app.css"
 
@@ -15,6 +17,20 @@ export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 ]
+
+/** Đặt ở root để có sẵn trong index.html, nhờ đó link chia sẻ hiện đúng tiêu đề. */
+export function meta() {
+  const title = `Thiệp cưới ${coupleName} · ${wedding.date}`
+  const description = `Trân trọng kính mời bạn đến dự Lễ Vu Quy của ${coupleName}, ${wedding.time} ${wedding.weekday} ${wedding.date} tại ${wedding.venue}, ${wedding.address}.`
+  return [
+    { title },
+    { name: "description", content: description },
+    { name: "theme-color", content: "#5E0B16" },
+    { property: "og:type", content: "website" },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+  ]
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
