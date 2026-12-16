@@ -127,7 +127,7 @@ function RsvpForm({ onSent }: { onSent: (rsvp: WeddingRsvp) => void }) {
     void fetcher.submit(data, { method: "post" })
   }
 
-  // Mỗi kết quả server trả về chỉ xử lý đúng một lần
+  // Mỗi kết quả gửi phiếu chỉ xử lý đúng một lần
   const handled = useRef<RsvpResult>(undefined)
   useEffect(() => {
     const result = fetcher.data

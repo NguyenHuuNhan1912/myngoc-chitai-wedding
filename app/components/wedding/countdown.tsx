@@ -9,7 +9,7 @@ import { Reveal } from "./reveal"
 const TARGET = new Date(wedding.start).getTime()
 
 export function Countdown() {
-  // null khi render phía server để tránh lệch giờ giữa server và máy khách
+  // null cho tới khi đồng hồ chạy nhịp đầu tiên
   const [left, setLeft] = useState<number | null>(null)
 
   useEffect(() => {

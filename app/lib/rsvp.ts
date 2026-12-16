@@ -58,7 +58,7 @@ export const sendFailed = (): RsvpResult => ({
   errors: { form: "Chưa gửi được, bạn thử lại giúp chúng mình nhé." },
 })
 
-/** Kiểm tra phiếu xác nhận, dùng chung cho trình duyệt và server. */
+/** Kiểm tra phiếu xác nhận trước khi gửi và trước khi lưu. */
 export function parseRsvp(
   data: FormData
 ): { values: WeddingRsvpInsert } | { errors: RsvpErrors } {

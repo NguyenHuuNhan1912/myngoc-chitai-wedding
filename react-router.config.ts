@@ -1,7 +1,6 @@
 import type { Config } from "@react-router/dev/config"
 
 export default {
-  // Config options...
-  // Server-side render by default, to enable SPA mode set this to `false`
+  // SPA: build ra file tĩnh trong build/client, không cần server
   ssr: false,
 } satisfies Config
