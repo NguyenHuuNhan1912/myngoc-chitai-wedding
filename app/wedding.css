@@ -1,0 +1,169 @@
+@import "@fontsource/great-vibes/400.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource-variable/cormorant-garamond/wght.css";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource-variable/playfair-display/wght.css";
+
+@theme {
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-serif: "Cormorant Garamond Variable", "Times New Roman", serif;
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
+
+  --color-wine: #7a1220;
+  --color-wine-bright: #8e1b2a;
+  --color-wine-deep: #43070f;
+  --color-gold: #c9a24a;
+  --color-gold-mid: #e6c77a;
+  --color-gold-light: #f3dc98;
+  --color-gold-ink: #7f5c1c;
+  --color-cream: #fbf6ec;
+  --color-paper: #f4ebda;
+  --color-ivory: #fffdf8;
+  --color-bark: #3a1a17;
+  --color-bark-soft: #6b4e46;
+
+  --ease-silk: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.is-sealed {
+  overflow: hidden;
+}
+
+@utility eyebrow {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  /* bù khoảng hở của chữ cuối để căn giữa chuẩn */
+  margin-right: -0.3em;
+  text-transform: uppercase;
+}
+
+@utility foil {
+  background: linear-gradient(
+      100deg,
+      #b8892f 0%,
+      #f3dc98 22%,
+      #c9a24a 44%,
+      #fff0c2 60%,
+      #b8892f 80%,
+      #e6c77a 100%
+    )
+    0 50% / 220% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: foil 7s ease-in-out infinite;
+}
+
+@utility pattern-gold {
+  background-image: url("./assets/ornaments/pattern-gold.svg");
+  background-size: 64px 64px;
+}
+
+@utility pattern-wine {
+  background-image: url("./assets/ornaments/pattern-wine.svg");
+  background-size: 56px 56px;
+}
+
+/* Vòm cửa cho ảnh tỉ lệ 3:4 */
+@utility arch {
+  border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;
+}
+
+/* Nét mực loang từ trái sang phải, GSAP chạy biến --ink từ 0% đến 130% */
+@utility ink {
+  --ink: 130%;
+  mask-image: linear-gradient(
+    100deg,
+    #000 calc(var(--ink) - 30%),
+    transparent var(--ink)
+  );
+}
+
+/* ---------- Thiệp vòm ---------- */
+.gate {
+  --w: min(88vw, 430px);
+  width: var(--w);
+  perspective: 1700px;
+}
+.gate-3d {
+  transform-style: preserve-3d;
+}
+.gate-arch {
+  border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 18px 18px;
+}
+.gate-line {
+  --i: 10px;
+  position: absolute;
+  inset: var(--i);
+  border: 1px solid rgb(201 162 74 / 0.65);
+  border-radius: calc(var(--w) / 2 - var(--i)) calc(var(--w) / 2 - var(--i))
+    12px 12px;
+  pointer-events: none;
+}
+.gate-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.gate-door > * {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.seal-shape {
+  border-radius: 50% 46% 53% 48%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    #fff0c2 0%,
+    #e6c77a 24%,
+    #c08f35 62%,
+    #8a6220 100%
+  );
+  box-shadow:
+    inset 0 0 0 5px rgb(120 80 20 / 0.16),
+    inset 0 0 0 6.5px rgb(255 244 210 / 0.55),
+    inset 0 -8px 14px rgb(90 55 10 / 0.4);
+}
+
+@keyframes foil {
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes halo {
+  from {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes drip {
+  to {
+    top: 110%;
+  }
+}
+@keyframes equalizer {
+  50% {
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+  }
+}
