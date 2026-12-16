@@ -46,7 +46,7 @@ export function meta() {
   ]
 }
 
-/** GET: lấy lời chúc. Không chờ, để thiệp hiện ngay kể cả khi mạng chậm. */
+/** GET: lấy lời chúc. Không chờ, để thiệp hiện ngay kể cả khi mạng chậm.. */
 export function loader() {
   const wishes = listWishes().catch((error) => {
     console.error("[wishes]", error)
